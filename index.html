@@ -4,154 +4,194 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Ireland: Culture &amp; Funny Facts</title>
-    <link rel="icon" type="image/png" href="img/flag.png">
+    <meta name="theme-color" content="#0F3D2E">
+    <link rel="icon" type="image/svg+xml" href="img/favicon.svg">
+    <link rel="preload" href="fonts/libre-baskerville-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="fonts/lato-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="fonts/fonts.css">
     <style>
+        :root {
+            /* Brand palette: 60% neutrals, 30% forest, 10% shamrock */
+            --bosque: #0F3D2E;
+            --trebol: #1B7F4C;
+            --trebol-hover: #156A3F;
+            --oro-viejo: #8A6500;
+            --oro: #F2C94C;
+            --niebla: #F7F8F3;
+            --blanco: #FFFFFF;
+            --borde: #DCE3D8;
+            --musgo: #56625A;
+            --salvia: #E9EEE6;
+            --bosque-soft: #CBE0D3;
+
+            /* Section colors, always shown with their name and shape */
+            --culture: #197747;
+            --culture-bg: #E4F0EA;
+            --facts: #825F00;
+            --facts-bg: #F1EDE0;
+            --music: #2F5E8C;
+            --music-bg: #E6ECF1;
+
+            --font-title: 'Libre Baskerville', Georgia, serif;
+            --font-body: 'Lato', system-ui, sans-serif;
+            --radius-card: 16px;
+            --radius-round: 999px;
+        }
         * { margin: 0; padding: 0; box-sizing: border-box; }
         html, body { height: 100%; }
         body {
-            font-family: Georgia, 'Times New Roman', serif;
-            background: #ff883e; /* orange fallback */
+            font-family: var(--font-body);
+            font-size: 16px;
+            line-height: 1.5;
+            color: var(--bosque);
+            background: var(--niebla);
         }
+        h1, h2, h3 { font-family: var(--font-title); font-weight: 700; letter-spacing: -0.01em; }
+        :focus-visible { outline: 3px solid var(--trebol); outline-offset: 2px; }
 
-        /* ---- Flag background: green band | white content | orange band ---- */
+        /* ---- Page layout: side bands | content | side bands ---- */
         .flag-layout {
             display: grid;
             grid-template-columns: 1fr minmax(320px, 780px) 1fr;
             min-height: 100vh;
-            background: #ffffff;
-        }
-        .band-green {
-            background:
-                radial-gradient(circle at 50% 20%, rgba(255,255,255,.12) 0 0, transparent 15%),
-                #169b62;
-        }
-        .band-orange {
-            background:
-                radial-gradient(circle at 50% 70%, rgba(0,0,0,.12) 0 0, transparent 18%),
-                #ff883e;
+            background: var(--niebla);
         }
         .band-green, .band-orange {
-            background-clip: padding-box;
-            box-shadow: inset 0 0 90px rgba(0,0,0,.18);
+            background-image: radial-gradient(rgba(27, 127, 76, .10) 1.4px, transparent 1.4px);
+            background-size: 22px 22px;
         }
 
         .content {
-            background: #ffffff;
-            padding: 30px 40px 40px;
+            background: var(--blanco);
+            border-left: 1px solid var(--borde);
+            border-right: 1px solid var(--borde);
+            padding: 24px 40px 40px;
             position: relative;
             overflow: hidden;
         }
-        /* decorative shamrock watermark on the white band */
-        .content::before {
-            content: "";
-            position: absolute;
-            top: 0; right: 0; bottom: 0;
-            width: 100%;
-            background-image:
-                radial-gradient(rgba(22,155,98,.05) 1.2px, transparent 1.2px);
-            background-size: 22px 22px;
-            pointer-events: none;
+
+        /* ---- Brand bar ---- */
+        .brand-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            margin-bottom: 20px;
         }
+        .brand-lockup {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            color: var(--bosque);
+            text-decoration: none;
+        }
+        .brand-lockup svg { width: 44px; height: 44px; flex-shrink: 0; }
+        .brand-lockup span {
+            font-family: var(--font-title);
+            font-weight: 700;
+            font-size: 1.15rem;
+            line-height: 0.98;
+            letter-spacing: -0.01em;
+        }
+        .brand-lockup em { font-style: normal; color: var(--trebol); }
+        .brand-bar small { font-size: 13px; color: var(--musgo); }
 
         /* ---- Header ---- */
         .hero {
             position: relative;
             overflow: hidden;
-            border-radius: 18px 18px 0 0;
-            border: 1px solid #e6f2ea;
-            box-shadow: 0 10px 24px rgba(0,60,30,.15);
+            border-radius: var(--radius-card);
+            border: 1px solid var(--borde);
         }
         .hero img { display: block; width: 100%; height: 300px; object-fit: cover; }
         .hero-title {
             position: absolute;
             left: 0; right: 0; bottom: 0;
-            padding: 24px 20px;
-            background: linear-gradient(to top, rgba(0,40,20,.85), transparent);
+            padding: 28px 24px 24px;
+            background: linear-gradient(to top, rgba(15, 61, 46, .95) 0%, rgba(15, 61, 46, .75) 55%, transparent);
             color: #fff;
             text-align: center;
         }
-        .hero-title h1 {
-            font-size: 2.2rem;
-            letter-spacing: .6px;
-            text-shadow: 0 2px 8px rgba(0,0,0,.5);
-        }
+        .hero-title h1 { font-size: 2rem; line-height: 1.2; }
         .hero-title p {
             font-style: italic;
-            font-size: .95rem;
-            color: #eafff4;
-            margin-top: 6px;
+            font-size: 1rem;
+            color: var(--bosque-soft);
+            margin-top: 8px;
         }
 
         /* ---- Section titles ---- */
         .section-head {
-            margin: 34px 0 6px;
+            margin: 40px 0 6px;
             display: flex;
             align-items: center;
-            gap: 10px;
+            gap: 12px;
         }
         .section-head .num {
+            font-family: var(--font-title);
             font-size: 1rem;
-            font-weight: bold;
-            color: #fff;
-            background: #169b62;
-            padding: 4px 12px;
-            border-radius: 20px;
+            font-weight: 700;
+            color: var(--oro);
+            background: var(--bosque);
+            padding: 6px 14px;
+            border-radius: var(--radius-round);
         }
-        .section-head h2 { font-size: 1.5rem; color: #0a3d24; }
-        .rule-row { height: 4px; margin: 8px 0 20px; border-radius: 2px; background: linear-gradient(to right, #169b62 33%, #fff 33%, #fff 66%, #ff883e 66%); }
+        .section-head h2 { font-size: 2rem; line-height: 1.2; color: var(--bosque); }
+        .rule-row { height: 4px; width: 96px; margin: 10px 0 20px; border-radius: 2px; background: var(--oro-viejo); }
+        .section-culture + .rule-row { background: var(--trebol); }
 
         /* ---- Topic cards ---- */
         .card {
             display: flex;
             gap: 18px;
             align-items: flex-start;
-            background: #fbfdfc;
-            border: 1px solid #e3eee8;
-            border-radius: 14px;
+            background: var(--blanco);
+            border: 1px solid var(--borde);
+            border-radius: var(--radius-card);
             padding: 16px;
             margin: 14px 0;
-            box-shadow: 0 2px 8px rgba(0,60,30,.08);
-            transition: transform .15s ease, box-shadow .15s ease;
+            transition: transform .15s ease, border-color .15s ease, box-shadow .15s ease;
         }
-        .card:hover { transform: translateY(-2px); box-shadow: 0 6px 16px rgba(0,60,30,.14); }
+        .card:hover { transform: translateY(-2px); border-color: var(--trebol); box-shadow: 0 6px 16px rgba(15, 61, 46, .10); }
         .card img {
             width: 120px;
             height: 90px;
             object-fit: cover;
-            border-radius: 10px;
-            flex-shrink: 0;
-            border: 2px solid #169500;
-        }
-        .card-body h3 { font-size: 1.08rem; color: #0a3d24; margin-bottom: 4px; }
-        .card-body p { font-size: .92rem; color: #28402f; line-height: 1.5; }
-        .card-body .tag {
-            display: inline-block;
-            font-size: .68rem;
-            font-weight: bold;
-            letter-spacing: .5px;
-            text-transform: uppercase;
-            color: #fff;
-            background: #ff883e;
-            padding: 2px 8px;
             border-radius: 12px;
-            margin-bottom: 5px;
+            flex-shrink: 0;
+            border: 1px solid var(--borde);
         }
-        .card.body-culture .tag { background: #169b62; }
+        .card-body { flex: 1 1 280px; min-width: 0; }
+        .card-body h3 { font-size: 1.375rem; line-height: 1.27; color: var(--bosque); margin-bottom: 6px; }
+        .card-body p { font-size: 1rem; color: var(--musgo); line-height: 1.5; }
+        .tag {
+            display: inline-block;
+            font-family: var(--font-body);
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--facts);
+            background: var(--facts-bg);
+            padding: 4px 12px;
+            border-radius: var(--radius-round);
+            margin-bottom: 8px;
+        }
+        .tag::before { content: "\25B2\00A0"; }
+        .card.body-culture .tag, .modal-body.tag-culture .tag { color: var(--culture); background: var(--culture-bg); }
+        .card.body-culture .tag::before, .modal-body.tag-culture .tag::before { content: "\25CF\00A0"; }
 
         /* ---- Clickable cards ---- */
         .card { cursor: pointer; flex-wrap: wrap; }
         .card::after {
-            content: "Click for the full image and more";
+            content: "Tap the card to see the full picture \2192";
             width: 100%;
             margin-top: 10px;
             text-align: right;
-            font-size: .7rem;
-            font-style: italic;
-            letter-spacing: .3px;
-            color: #169b62;
-            opacity: .8;
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--oro-viejo);
         }
-        .card.body-culture::after { color: #ff883e; }
+        .card.body-culture::after { color: var(--trebol); }
+        #cardMusic::after { content: "Tap the card to hear the music \266A"; color: var(--music); }
 
         /* ---- Modal ---- */
         .modal {
@@ -159,7 +199,7 @@
             position: fixed;
             inset: 0;
             z-index: 1000;
-            background: rgba(5, 30, 18, .88);
+            background: rgba(15, 61, 46, .88);
             padding: 25px;
             align-items: center;
             justify-content: center;
@@ -167,13 +207,14 @@
         .modal.open { display: flex; }
         .modal-box {
             position: relative;
-            background: #ffffff;
-            border-radius: 18px;
+            background: var(--blanco);
+            border-radius: var(--radius-card);
+            border-top: 6px solid var(--trebol);
             width: 100%;
             max-width: 780px;
             max-height: 92vh;
             overflow: hidden;
-            box-shadow: 0 25px 60px rgba(0,0,0,.45);
+            box-shadow: 0 25px 60px rgba(0,0,0,.35);
             animation: modalUp .25s ease;
         }
         @keyframes modalUp {
@@ -185,91 +226,75 @@
             width: 100%;
             max-height: 58vh;
             object-fit: contain;
-            background: #0a3d24;
+            background: var(--bosque);
         }
         .modal-body { padding: 20px 26px 26px; overflow-y: auto; max-height: 34vh; }
-        .modal-body .tag {
-            display: inline-block;
-            font-size: .78rem;
-            font-weight: bold;
-            letter-spacing: .5px;
-            text-transform: uppercase;
-            color: #fff;
-            background: #ff883e;
-            padding: 3px 10px;
-            border-radius: 14px;
-            margin-bottom: 8px;
-        }
-        .modal-body.tag-culture .tag { background: #169b62; }
-        .modal-body h3 { font-size: 1.5rem; color: #0a3d24; margin-bottom: 10px; }
-        .modal-body p { font-size: 1rem; color: #28402f; line-height: 1.6; }
+        .modal-body h3 { font-size: 1.75rem; line-height: 1.2; color: var(--bosque); margin-bottom: 10px; }
+        .modal-body p { font-size: 1rem; color: var(--bosque); line-height: 1.6; }
         .modal-close {
             position: absolute;
             top: 12px;
             right: 12px;
-            width: 38px;
-            height: 38px;
-            border: none;
-            border-radius: 50%;
-            background: rgba(255,255,255,.92);
-            color: #0a3d24;
-            font-size: 1.4rem;
-            font-weight: bold;
+            width: 48px;
+            height: 48px;
+            border: 2px solid var(--bosque);
+            border-radius: var(--radius-round);
+            background: var(--blanco);
+            color: var(--bosque);
+            font-size: 1.5rem;
+            font-weight: 700;
             line-height: 1;
             cursor: pointer;
-            box-shadow: 0 2px 10px rgba(0,0,0,.3);
             z-index: 2;
         }
-        .modal-close:hover { background: #ff883e; color: #fff; }
+        .modal-close:hover { background: var(--salvia); }
 
         /* ---- Pronounce button ---- */
         .pronounce-btn {
-            margin-top: 14px;
+            margin-top: 16px;
             display: inline-flex;
             align-items: center;
             gap: 8px;
-            border: 2px solid #169b62;
-            background: #169b62;
+            height: 48px;
+            border: 0;
+            background: var(--trebol);
             color: #fff;
-            font-family: inherit;
-            font-size: .95rem;
-            font-weight: bold;
-            padding: 9px 16px;
-            border-radius: 30px;
+            font-family: var(--font-body);
+            font-size: 16px;
+            font-weight: 700;
+            padding: 0 22px;
+            border-radius: var(--radius-round);
             cursor: pointer;
-            transition: background .15s ease, transform .15s ease;
+            transition: background .15s ease;
         }
-        .pronounce-btn:hover { background: #0e7a4c; transform: translateY(-1px); }
-        .pronounce-icon {
-            display: inline-block;
-            font-size: .8rem;
-            width: 22px;
-            height: 22px;
-            line-height: 20px;
-            text-align: center;
-            background: #fff;
-            color: #169b62;
-            border-radius: 50%;
-        }
+        .pronounce-btn:hover { background: var(--trebol-hover); }
+        .pronounce-icon { width: 20px; height: 20px; flex-shrink: 0; }
 
         /* ---- Footer ---- */
-        footer { margin-top: 34px; text-align: center; }
-        footer .flag {
-            height: 8px;
-            border-radius: 4px;
-            background: linear-gradient(to right, #169b62 33%, #ffffff 33%, #ffffff 66%, #ff883e 66%);
-            border: 1px solid #dfe9e3;
+        footer {
+            margin-top: 40px;
+            padding: 20px;
+            border-radius: var(--radius-card);
+            background: var(--bosque);
+            text-align: center;
         }
+        footer .flag { display: none; }
+        footer .brand-lockup { color: #fff; }
+        footer .brand-lockup em { color: var(--oro); }
+        footer p { margin-top: 8px; font-size: 13px; color: var(--bosque-soft); }
 
         /* ---- Responsive ---- */
         @media (max-width: 860px) {
             .flag-layout { grid-template-columns: 1fr; }
             .band-green, .band-orange { display: none; }
-            .content { padding: 24px 18px; }
+            .content { padding: 20px 18px; border: 0; }
         }
         @media (max-width: 520px) {
             .card { flex-direction: column; align-items: stretch; }
             .card img { width: 100%; height: 160px; }
+            .hero img { height: 340px; }
+            .hero-title h1 { font-size: 1.6rem; }
+            .brand-bar small { display: none; }
         }
     </style>
 </head>
@@ -282,6 +307,14 @@
     <!-- White center: all content -->
     <main class="content">
 
+        <div class="brand-bar">
+            <span class="brand-lockup" role="img" aria-label="Ireland Fun Facts">
+                <svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16" fill="#F2C94C"/><path d="M32 33q3 11 10 17" fill="none" stroke="#0F3D2E" stroke-width="4" stroke-linecap="round"/><circle cx="32" cy="20" r="8.5" fill="#0F3D2E"/><circle cx="21" cy="31" r="8.5" fill="#0F3D2E"/><circle cx="43" cy="31" r="8.5" fill="#0F3D2E"/><circle cx="32" cy="28" r="3" fill="#F2C94C"/></svg>
+                <span>Ireland<br><em>Fun Facts</em></span>
+            </span>
+            <small>Culture, music and a few surprises.</small>
+        </div>
+
         <header class="hero">
             <img src="img/landscape.jpg" alt="The Cliffs of Moher, Ireland">
             <div class="hero-title">
@@ -291,7 +324,7 @@
         </header>
 
         <!-- ===== CULTURE ===== -->
-        <div class="section-head">
+        <div class="section-head section-culture">
             <span class="num">01</span>
             <h2>Culture</h2>
         </div>
@@ -387,6 +420,11 @@
 
         <footer>
             <div class="flag"></div>
+            <span class="brand-lockup" role="img" aria-label="Ireland Fun Facts">
+                <svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16" fill="#FFFFFF"/><path d="M32 33q3 11 10 17" fill="none" stroke="#0F3D2E" stroke-width="4" stroke-linecap="round"/><circle cx="32" cy="20" r="8.5" fill="#0F3D2E"/><circle cx="21" cy="31" r="8.5" fill="#0F3D2E"/><circle cx="43" cy="31" r="8.5" fill="#0F3D2E"/><circle cx="32" cy="28" r="3" fill="#F2C94C"/></svg>
+                <span>Ireland <em>Fun Facts</em></span>
+            </span>
+            <p>Culture, music and a few surprises.</p>
         </footer>
 
     </main>
@@ -399,14 +437,14 @@
     <!-- ===== MODAL ===== -->
     <div class="modal" id="modal">
         <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="modal-title">
-            <button class="modal-close" id="modalClose" title="Close">&times;</button>
+            <button class="modal-close" id="modalClose" title="Close" aria-label="Close">&times;</button>
             <img id="modalImg" src="" alt="">
             <div class="modal-body" id="modalBody">
                 <span class="tag" id="modalTag"></span>
                 <h3 id="modalTitle"></h3>
                 <p id="modalText"></p>
                 <button class="pronounce-btn" id="pronounceBtn" title="Hear it pronounced">
-                    <span class="pronounce-icon">&#9654;</span> Hear how it&rsquo;s pronounced
+                    <svg class="pronounce-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5L6 9H3v6h3l5 4z"/><path d="M15 9a4 4 0 0 1 0 6M18 6a8 8 0 0 1 0 12"/></svg> Hear how it&rsquo;s pronounced
                 </button>
             </div>
         </div>
