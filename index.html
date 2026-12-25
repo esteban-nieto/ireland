@@ -719,7 +719,7 @@
     <div class="modal" id="modal">
         <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
             <button class="modal-close" id="modalClose" title="Close" aria-label="Close">&times;</button>
-            <img id="modalImg" src="" alt="">
+            <img id="modalImg" alt="">
             <div class="modal-body" id="modalBody">
                 <span class="tag" id="modalTag"></span>
                 <h3 id="modalTitle"></h3>
@@ -794,7 +794,7 @@
             lastCard = card;
             var img = card.querySelector('img');
             modalImg.src = topic.img || img.src;
-            modalImg.alt = topic.img ? topic.title + ' image' : img.alt;
+            modalImg.alt = img.alt;
             modalTag.textContent = topic.tag;
             modalTitle.textContent = card.querySelector('h3').textContent;
             modalText.textContent = topic.text;
@@ -844,7 +844,16 @@
             if (e.target === modal) closeModal();
         });
         document.addEventListener('keydown', function (e) {
-            if (e.key === 'Escape') closeModal();
+            if (!modal.classList.contains('open')) return;
+            if (e.key === 'Escape') { closeModal(); return; }
+            if (e.key !== 'Tab') return;
+            var focusables = Array.prototype.filter.call(
+                modal.querySelectorAll('button'),
+                function (el) { return el.offsetParent !== null; });
+            var first = focusables[0];
+            var last = focusables[focusables.length - 1];
+            if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+            else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
         });
     </script>
 </body>
