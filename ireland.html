@@ -526,6 +526,29 @@
             .modal { padding: 14px; }
             .modal-body h3 { font-size: 1.5rem; padding-right: 40px; }
         }
+        /* ---- Capitular a tres renglones y toques más cómodos ---- */
+        .card-body p::first-letter {
+            font-size: 3.35em;
+            line-height: .92;
+            padding: .1em .13em .06em;
+            margin: .08em .2em 0 0;
+        }
+        .modal-body p::first-letter {
+            font-size: 3.6em;
+            line-height: .92;
+            padding: .1em .13em .06em;
+            margin: .06em .2em 0 0;
+        }
+        .contents a:focus-visible, .running-head nav a:focus-visible { outline-offset: 2px; border-radius: 2px; }
+        .pronounce-btn:focus-visible, .modal-close:focus-visible { outline: 3px solid var(--oro); outline-offset: 3px; }
+        @media (pointer: coarse) {
+            .contents a { padding: 11px 0; }
+            .running-head nav a { padding: 14px 2px; }
+        }
+        @media (max-width: 560px) {
+            .running-head nav a { font-size: 14px; }
+            .card::after { font-size: 15px; }
+        }
         @media (prefers-reduced-motion: reduce) {
             html { scroll-behavior: auto; }
             .card, .modal-box { transition: none; animation: none; }
